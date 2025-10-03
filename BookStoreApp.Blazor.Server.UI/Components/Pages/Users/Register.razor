@@ -1,0 +1,92 @@
+﻿@page "/users/register"
+@inject IClient httpClient
+@inject NavigationManager navigationManager
+@rendermode InteractiveServer
+
+<h3>Register New Account</h3>
+
+@if (string.IsNullOrEmpty(message) == false)
+{
+    <div class="alert alert-danger">
+        <p>@message</p>
+    </div>
+}
+
+@if (validationErrors.Any())
+{
+    <div class="alert alert-danger">
+        <ul>
+            @foreach (var error in validationErrors)
+            {
+                <li>@error</li>
+            }
+        </ul>
+    </div>
+}
+<div class="card-body">
+    <EditForm Model="RegistrationModel" OnValidSubmit="HandleRegistration" FormName="register-form">
+        <DataAnnotationsValidator />
+        <ValidationSummary /> 
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <InputText class="form-control" @bind-value="RegistrationModel.Email" />
+            <ValidationMessage For="@(() => RegistrationModel.Email)" /> 
+        </div>
+
+        <div class="form-group">
+            <label for="email">First Name</label>
+            <InputText class="form-control" @bind-value="RegistrationModel.FirstName" />
+            <ValidationMessage For="@(() => RegistrationModel.FirstName)" />
+        </div>
+
+        <div class="form-group">
+            <label for="email ">Last Name</label>
+            <InputText  class="form-control" @bind-value="RegistrationModel.LastName" />
+           <ValidationMessage For="@(() => RegistrationModel.LastName)" /> 
+        </div>
+
+        <div class="form-group">
+            <label for="email">Password</label>
+            <InputText  class="form-control" @bind-value="RegistrationModel.Password" />
+            <ValidationMessage For="@(() => RegistrationModel.Password)" /> 
+        </div>
+        <br/>
+        <button type="submit" class="btn btn-primary btn-clock">Register</button>
+    </EditForm>
+</div>
+
+@code {
+    private UserDto RegistrationModel = new UserDto
+    {
+        Role = "User"
+    };
+
+    string message = string.Empty;
+    private List<string> validationErrors = new List<string>();
+
+    private async Task HandleRegistration()
+    {
+
+        try
+        {
+            await httpClient.RegisterAsync(RegistrationModel);
+            NavigateToLogin();
+        }
+        catch (ApiException ex)
+        {
+            if (ex.StatusCode >= 200 && ex.StatusCode <= 299)
+            {
+                NavigateToLogin();
+            }
+      
+                message = ex.Response;
+           
+        }
+    }
+
+    private void NavigateToLogin()
+    {
+        navigationManager.NavigateTo("/users/login");
+    }
+}

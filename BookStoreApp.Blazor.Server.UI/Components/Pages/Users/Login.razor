@@ -1,0 +1,70 @@
+﻿@page "/users/login"
+@using BookStoreApp.Blazor.Server.UI.Providers
+@inject IAuthenticationService authService
+@inject IClient httpClient
+@inject AuthenticationStateProvider authStateProvider 
+@inject NavigationManager Navigation
+@inject Blazored.LocalStorage.ILocalStorageService localStorage
+@rendermode InteractiveServer
+<h3>Login</h3>
+<div>
+    <div class="card-body">
+        <EditForm Model="LoginModel" OnValidSubmit="HandleLogin" FormName="login-form">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <InputText class="form-control" @bind-value="LoginModel.Email" />
+                <ValidationMessage For="@(() => LoginModel.Email)" />
+            </div>
+            <div class="form-group">
+                <label for="email">Password</label>
+                <InputText class="form-control" @bind-value="LoginModel.Password" />
+                <ValidationMessage For="@(() => LoginModel.Password)" />
+            </div>
+            <br />
+            <button type="submit" class="btn btn-primary btn-clock">Login</button>
+        </EditForm>
+    </div>
+
+</div>
+@code {
+    LoginUserDto LoginModel = new LoginUserDto();
+    string message = string.Empty;
+
+    public async Task HandleLogin()
+    {
+        try
+        {
+
+            var response = await httpClient.LoginAsync(LoginModel);
+
+            // This is the critical part that was missing:
+            // 1. Cast the injected provider to your custom provider type.
+           
+
+            // 2. THIS IS THE CRITICAL STEP: Save the token to local storage.
+            await localStorage.SetItemAsync("accessToken", response.Token);
+
+            // 3. Cast the provider to your custom type.
+            var provider = (ApiAuthenticationStateProvider)authStateProvider;
+
+            // 4. Call your custom LoggedIn() method. This will trigger the UI update.
+            await provider.LoggedIn();
+
+            // 5. Navigate to the home page.
+            Navigation.NavigateTo("/");
+        }
+       catch(ApiException ex)
+       {
+         if(ex.StatusCode >= 200 && ex.StatusCode <= 299)
+         {
+            // NavigateToLogin();
+	     }
+		
+        message = ex.Response;
+       }
+	}
+
+}

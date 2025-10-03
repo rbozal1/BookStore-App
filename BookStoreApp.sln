@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.36414.22
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookStoreApp.API", "BookStoreApp.API\BookStoreApp.API.csproj", "{4C6956F9-F401-4517-90D5-B45A39C9FDD4}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookStoreApp.Blazor.Server.UI", "BookStoreApp.Blazor.Server.UI\BookStoreApp.Blazor.Server.UI.csproj", "{6EE0FC64-4982-4A01-866D-0FCAC3E43DF7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{4C6956F9-F401-4517-90D5-B45A39C9FDD4}.Debug|Any CPU.Build.0 = Release|Any CPU
 		{4C6956F9-F401-4517-90D5-B45A39C9FDD4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4C6956F9-F401-4517-90D5-B45A39C9FDD4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6EE0FC64-4982-4A01-866D-0FCAC3E43DF7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6EE0FC64-4982-4A01-866D-0FCAC3E43DF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6EE0FC64-4982-4A01-866D-0FCAC3E43DF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6EE0FC64-4982-4A01-866D-0FCAC3E43DF7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,0 +1,20 @@
+﻿@page "/users/logout"
+@using BookStoreApp.Blazor.Server.UI.Providers
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+@inject IAuthenticationService authService
+
+@inject AuthenticationStateProvider authStateProvider
+@inject NavigationManager navigationManager
+
+<h3>Logging Out...</h3>
+
+@code {
+	protected override async Task OnInitializedAsync()
+	{
+		var provider = (ApiAuthenticationStateProvider)authStateProvider;
+		await provider.LoggedOut();
+		Navigation.NavigateTo("/");
+	}
+
+}
